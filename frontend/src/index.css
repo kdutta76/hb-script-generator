@@ -1,0 +1,68 @@
+:root {
+  --bg-deep: #07060e;
+  --bg-card: rgba(255,255,255,0.03);
+  --bg-hover: rgba(255,255,255,0.055);
+  --border: rgba(180,140,255,0.14);
+  --border-bright: rgba(180,140,255,0.35);
+  --text-primary: #ede8f5;
+  --text-muted: rgba(220,210,240,0.45);
+  --text-faint: rgba(220,210,240,0.25);
+  --purple: #b48cff;
+  --purple-deep: #7c3aed;
+  --purple-glow: rgba(180,140,255,0.18);
+  --gold: #f4c94e;
+  --green: #34d399;
+  --red: #f87171;
+  --radius: 6px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Loading screen */
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+}
+.loader {
+  width: 36px; height: 36px;
+  border: 2px solid var(--border);
+  border-top-color: var(--purple);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(180,140,255,0.2); border-radius: 3px; }
+
+/* Focus ring */
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* Utility */
+.sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.animate-in { animation: fadeIn 0.35s ease forwards; }
+.animate-up { animation: fadeUp 0.5s ease forwards; }
